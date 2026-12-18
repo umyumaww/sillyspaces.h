@@ -169,7 +169,8 @@
       background:rgb(255 250 240 / 97%); box-shadow:0 22px 60px rgb(73 45 23 / 18%);
       pointer-events:none; transform:translate(18px,-50%) scale(.97); transition:width 320ms cubic-bezier(.2,.8,.2,1),opacity 140ms ease,transform 320ms cubic-bezier(.2,.8,.2,1),visibility 140ms;
     }
-    .profile-panel.open { opacity:1; visibility:visible; pointer-events:auto; transform:translate(0,-50%) scale(1); }
+    .profile-panel.open { z-index:52; opacity:1; visibility:visible; pointer-events:auto; transform:translate(0,-50%) scale(1); }
+    .profile-panel.open ~ .fun-fact { opacity:0; visibility:hidden; pointer-events:none; }
     .profile-panel.anchored,
     .profile-panel.anchored.open,
     .profile-panel.anchored.open:has(.profile-details.expanded) {
@@ -223,6 +224,80 @@
     html[data-theme="dark"] .answer p { color:#d6c6d2; }
     html[data-theme="dark"] .answer small { color:#bd83a1; }
     html[data-theme="dark"] .tie { color:#ffb0b1; background:#42232e; }
+    .q-cycle {
+      display:block; width:100%; padding:0; border:0; color:inherit; background:transparent;
+      cursor:pointer; font:inherit; text-align:left;
+    }
+    .q-cycle.is-single { cursor:default; }
+    .q-cycle-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+    .q-cycle-label { display:block; flex:1; color:#ad7657; font-size:9px; font-weight:900; letter-spacing:.11em; text-transform:uppercase; }
+    .q-cycle-next {
+      display:grid; place-items:center; flex:0 0 22px; width:22px; height:22px; border-radius:50%;
+      color:#d9363a; background:rgb(217 54 58 / 14%); font:800 13px/1 system-ui;
+      animation:fun-hint 2.2s ease-in-out infinite;
+    }
+    .q-cycle.is-single .q-cycle-next { display:none; }
+    .q-cycle-answer { margin:0; color:#554538; font-size:15px; font-weight:750; line-height:1.35; transition:opacity 160ms ease; }
+    .q-cycle-label { transition:opacity 160ms ease; }
+    .q-cycle.is-swapping .q-cycle-label,
+    .q-cycle.is-swapping .q-cycle-answer { opacity:0; }
+    .attended-count { margin:0; color:#d9363a; font-size:40px; font-weight:900; letter-spacing:-.04em; line-height:.9; }
+    .billboard {
+      display:block; width:100%; padding:0; border:0; color:inherit; background:transparent;
+      cursor:pointer; font:inherit; text-align:left;
+    }
+    .billboard.is-single { cursor:default; }
+    .billboard-window {
+      --bill-fade:rgb(255 252 246);
+      position:relative; height:26px; overflow:hidden; border:1px solid rgb(100 72 46 / 10%);
+      border-radius:8px; background:rgb(255 252 246 / 70%);
+    }
+    .billboard-window::before,
+    .billboard-window::after {
+      content:""; position:absolute; top:0; bottom:0; z-index:1; width:14px; pointer-events:none;
+    }
+    .billboard-window::before { left:0; background:linear-gradient(90deg,var(--bill-fade),transparent); }
+    .billboard-window::after { right:22px; background:linear-gradient(90deg,transparent,var(--bill-fade)); }
+    .billboard-track {
+      display:flex; align-items:center; width:max-content; height:26px;
+      animation:bill-scroll linear infinite;
+      animation-duration:var(--bill-duration,18s);
+      will-change:transform;
+    }
+    .billboard.is-stopped .billboard-track,
+    .billboard.is-single .billboard-track { animation-play-state:paused; }
+    @keyframes bill-scroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+    .billboard-item {
+      display:inline-flex; align-items:baseline; gap:3px; padding-left:11px;
+      color:#4e3f34; font-size:12px; font-weight:750; white-space:nowrap;
+    }
+    .billboard-item::before { content:"·"; margin-right:1px; color:#c4a894; font-weight:700; }
+    .billboard-item.is-current { color:#d9363a; }
+    .billboard-score { color:#d9363a; font-size:11px; font-weight:800; }
+    .billboard-mark {
+      position:absolute; top:5px; right:5px; z-index:2; display:grid; place-items:center;
+      width:16px; height:16px; border-radius:50%; color:#d9363a; background:rgb(255 250 240 / 94%);
+      font-size:7px; letter-spacing:-.12em;
+    }
+    .billboard-why {
+      display:none; margin:6px 2px 0; color:#6a5342; font-size:11px; font-weight:650; line-height:1.35;
+    }
+    .billboard.is-stopped .billboard-why { display:block; }
+    html[data-theme="dark"] .billboard-window { --bill-fade:rgb(42 30 40); border-color:rgb(255 255 255 / 10%); background:rgb(42 30 40 / 80%); }
+    html[data-theme="dark"] .billboard-item { color:#eadde8; }
+    html[data-theme="dark"] .billboard-item::before { color:#8d6d86; }
+    html[data-theme="dark"] .billboard-item.is-current,
+    html[data-theme="dark"] .billboard-score,
+    html[data-theme="dark"] .billboard-mark { color:#ffb0b1; }
+    html[data-theme="dark"] .billboard-mark { background:rgb(42 30 40 / 92%); box-shadow:0 0 0 3px rgb(42 30 40 / 80%); }
+    html[data-theme="dark"] .billboard-why { color:#d7c8d3; }
+    .profile-strings { display:flex; flex-direction:column; gap:6px; }
+    .profile-strings .string-chip { background:rgb(255 252 246 / 70%); box-shadow:none; }
+    html[data-theme="dark"] .q-cycle-label { color:#bd83a1; }
+    html[data-theme="dark"] .q-cycle-answer { color:#d6c6d2; }
+    html[data-theme="dark"] .q-cycle-next { color:#ffb0b1; background:rgb(255 176 177 / 16%); }
+    html[data-theme="dark"] .attended-count { color:#ff8d90; }
+    html[data-theme="dark"] .profile-strings .string-chip { background:rgb(42 30 40 / 80%); }
     .connection-tooltip {
       position:fixed; z-index:55; max-width:280px; padding:11px 13px; border:1px solid rgb(91 65 42 / 13%);
       border-radius:12px; opacity:0; visibility:hidden; color:#58483b; background:rgb(255 251 243 / 97%);
@@ -233,8 +308,22 @@
     .connection-tooltip.locked { border-color:#ff5e78; box-shadow:0 0 0 3px rgb(255 73 112 / 15%),0 12px 35px rgb(69 43 23 / 18%); }
     .connection-tooltip strong { display:block; margin-bottom:3px; color:#332821; font-size:11px; }
     .connection-tooltip span { display:block; font-size:10px; font-weight:650; line-height:1.38; }
+    .string-tray { display:none; }
+    .string-chip {
+      display:block; width:100%; padding:8px 10px; border:1px solid rgb(100 72 46 / 10%); border-radius:10px;
+      color:#4e3f34; background:rgb(255 250 240 / 92%); box-shadow:0 6px 16px rgb(76 47 24 / 8%);
+      cursor:pointer; font:inherit; text-align:left;
+    }
+    .string-chip-pair { display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:12px; font-weight:800; }
+    .string-chip-score { color:#d9363a; font-size:11px; font-weight:900; }
+    .string-chip-why { display:none; margin:4px 0 0; color:#6a5342; font-size:11px; font-weight:650; line-height:1.35; }
+    .string-chip.selected { border-color:#ff5e78; box-shadow:0 0 0 3px rgb(255 73 112 / 14%); }
+    .string-chip.selected .string-chip-why { display:block; }
     html[data-theme="dark"] .connection-tooltip { border-color:rgb(255 255 255 / 10%); color:#d7c8d3; background:rgb(31 23 32 / 97%); box-shadow:0 15px 42px rgb(0 0 0 / 44%); }
     html[data-theme="dark"] .connection-tooltip strong { color:#fff1f6; }
+    html[data-theme="dark"] .string-chip { color:#eadde8; border-color:rgb(255 255 255 / 10%); background:rgb(31 23 32 / 92%); }
+    html[data-theme="dark"] .string-chip-why { color:#d7c8d3; }
+    html[data-theme="dark"] .string-chip-score { color:#ffb0b1; }
     .scene.over-string { cursor:pointer; }
     .controls {
       position:fixed; z-index:45; right:24px; bottom:22px;
@@ -454,6 +543,14 @@
       .profile-panel:has(.profile-details.expanded) { width:min(330px,calc(100vw - 24px)); }
       .profile-content { padding-right:16px; padding-left:16px; }
       .profile-details.expanded .profile-content { padding:2px 16px 16px; }
+      .connection-tooltip.touch-dock {
+        left:12px; right:12px; top:auto; bottom:118px; width:auto; max-width:none;
+      }
+      .string-tray:not([hidden]) {
+        display:flex; position:fixed; z-index:44; left:12px; right:12px; bottom:64px; max-height:28vh;
+        flex-direction:column; gap:6px; overflow:auto;         pointer-events:auto;
+      }
+      .string-tray:not([hidden]) ~ .fun-fact { display:none; }
       .controls { right:10px; bottom:10px; gap:1px; padding:3px 5px; border-radius:8px; }
       .controls button { width:28px; height:28px; border-radius:7px; font-size:15px; }
       .zoom-level { min-width:34px; font-size:8px; }
@@ -482,6 +579,19 @@
       html[data-theme="dark"] .instructions { background:rgb(31 23 32 / 68%); box-shadow:0 6px 18px rgb(0 0 0 / 16%); }
       html[data-theme="dark"] .instructions[open] { background:rgb(31 23 32 / 96%); }
     }
+    @media (pointer: coarse) {
+      .connection-tooltip.touch-dock {
+        left:12px; right:12px; top:auto; bottom:118px; width:auto; max-width:none;
+      }
+      .string-tray:not([hidden]) {
+        display:flex; position:fixed; z-index:60; left:12px; right:12px; bottom:64px; max-height:34vh;
+        flex-direction:column; gap:6px; overflow:auto; pointer-events:auto; padding:8px;
+        border:1px solid rgb(100 72 46 / 12%); border-radius:14px; background:rgb(255 250 240 / 97%);
+        box-shadow:0 12px 30px rgb(76 47 24 / 16%);
+      }
+      .string-tray:not([hidden]) ~ .fun-fact { display:none; }
+      html[data-theme="dark"] .string-tray:not([hidden]) { border-color:rgb(255 255 255 / 10%); background:rgb(22 16 23 / 97%); }
+    }
     @media (prefers-reduced-motion:reduce) {
       * { scroll-behavior:auto!important; transition-duration:0s!important; }
       .particle,.particles::before,.shooting-star,.comet-afterglow,.person { animation:none!important; }
@@ -507,6 +617,7 @@
   </main>
   <aside class="profile-panel" aria-live="polite"></aside>
   <aside class="connection-tooltip" aria-live="polite"></aside>
+  <div class="string-tray" hidden></div>
   <div class="legend"><span>weaker</span><i class="legend-line"></i><span>stronger</span></div>
   <aside class="fun-fact" aria-label="Fun connections" aria-live="polite">
     <div class="fun-fact-bar">
@@ -530,7 +641,8 @@
     (() => {
       const TAU=Math.PI*2, clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
       const scene=document.querySelector('.scene'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:true}),particleLayer=document.querySelector('.particles'),logo=document.querySelector('.site-logo');
-      const layer=document.querySelector('.people'),panel=document.querySelector('.profile-panel'),connectionTooltip=document.querySelector('.connection-tooltip'),funFact=document.querySelector('.fun-fact'),funFactBody=document.querySelector('.fun-fact-body'),zoomLabel=document.querySelector('.zoom-level'),themeButton=document.querySelector('[data-action="theme"]');
+      const layer=document.querySelector('.people'),panel=document.querySelector('.profile-panel'),connectionTooltip=document.querySelector('.connection-tooltip'),stringTray=document.querySelector('.string-tray'),funFact=document.querySelector('.fun-fact'),funFactBody=document.querySelector('.fun-fact-body'),zoomLabel=document.querySelector('.zoom-level'),themeButton=document.querySelector('[data-action="theme"]');
+      const touchLayout=()=>matchMedia('(pointer: coarse)').matches||matchMedia('(max-width: 760px)').matches;
       const embedded=JSON.parse(document.querySelector('#embedded-data').textContent);
       const particleFragment=document.createDocumentFragment();
       for(let index=0;index<110;index++){
@@ -777,11 +889,17 @@
         parkReturn.items.forEach(item=>snapCardToShell(item.id,item.index,item.x1,item.y1,personElements[item.index]));
         parkReturn=null;
       }
+      let questionTimer=0,questionSwap=0,billboardTimer=0,billboardSwap=0;
+      function stopQuestionCycle(){clearInterval(questionTimer);questionTimer=0;questionSwap++;}
+      function stopBillboard(){clearInterval(billboardTimer);billboardTimer=0;billboardSwap++;}
       function clearPersonFocus(){
         pinnedPersonId=null;activeId=null;
         stopFocusPulse();
+        stopQuestionCycle();
+        stopBillboard();
         panel.classList.remove('open');
         personElements.forEach(person=>person.classList.remove('pinned'));
+        if(stringTray){stringTray.hidden=true;stringTray.replaceChildren();}
         beginParkReturn();
       }
 
@@ -815,6 +933,7 @@
           startFocusPulse();
           if(entering)snapAllCardsToShell();
         }
+        if(stringTray){stringTray.hidden=true;stringTray.replaceChildren();}
         requestDraw();
       }
 
@@ -865,32 +984,166 @@
       }
 
       function showProfile(user,index){
-        const strongest=data.connections.filter(c=>(c.source===user.id||c.target===user.id)&&hasStrongLink(c)).sort((a,b)=>b.strength-a.strength).slice(0,3);
-        const nameFor=id=>data.users.find(u=>u.id===id)?.name||id;
-        panel.innerHTML=`<div class="profile-details">
-          <button class="profile-summary" type="button" aria-expanded="false"><span>${user.name}${user.cardLabel?`<span class="profile-card-number" style="--card-color:${user.cardColor||'#d72d2f'}">${String(user.cardLabel).replace(/</g,'&lt;')}</span>`:''}</span></button>
-          <div class="profile-reveal"><div class="profile-content">
-          <section class="profile-category">
-            <h3 class="profile-category-title">Silly Questions of The Month</h3>
-            <div class="answer"><small>Least favorite letter ${user.generatedLetter?'<span class="demo">demo-filled</span>':''}</small><p>${user.leastLetter||'—'}</p></div>
-            <div class="answer"><small>My Sesame Street puppet ${user.generatedSesame?'<span class="demo">demo-filled</span>':''}</small><p>${user.sesame||'—'}</p></div>
-          </section>
-          <section class="profile-category">
-            <h3 class="profile-category-title">Silly Spaces Attended</h3>
-            <div class="answer"><p>${user.eventsAttended.length?user.eventsAttended.join(' · '):'None recorded'}</p></div>
-          </section>
-          <div class="answer"><small>Strongest inferred ties</small><div class="ties">${strongest.length?strongest.map(c=>{const other=c.source===user.id?c.target:c.source;return `<span class="tie">${nameFor(other)} · ${Math.round(c.strength*100)}%</span>`}).join(''):'<span class="tie">None yet</span>'}</div></div>
-          </div></div>
-        </div>`;
+        stopQuestionCycle();
+        stopBillboard();
+        const nameFor=id=>data.users.find(person=>person.id===id)?.name||id;
+        const questions=[];
+        if(user.leastLetter)questions.push({q:'Least favorite letter',a:user.leastLetter,demo:!!user.generatedLetter});
+        if(user.sesame)questions.push({q:'My Spirit Puppet',a:user.sesame,demo:!!user.generatedSesame});
+        const links=data.connections.filter(connection=>hasStrongLink(connection)&&(connection.source===user.id||connection.target===user.id)).sort((a,b)=>b.strength-a.strength);
+        const attended=(user.eventsAttended||[]).length;
+        panel.replaceChildren();
+        const details=document.createElement('div');
+        details.className='profile-details';
+        const summary=document.createElement('button');
+        summary.type='button';
+        summary.className='profile-summary';
+        summary.setAttribute('aria-expanded','false');
+        const summaryLabel=document.createElement('span');
+        summaryLabel.textContent=user.name;
+        if(user.cardLabel){
+          const cardNumber=document.createElement('span');
+          cardNumber.className='profile-card-number';
+          cardNumber.style.setProperty('--card-color',user.cardColor||'#d72d2f');
+          cardNumber.textContent=String(user.cardLabel);
+          summaryLabel.append(cardNumber);
+        }
+        summary.append(summaryLabel);
+        const reveal=document.createElement('div');
+        reveal.className='profile-reveal';
+        const content=document.createElement('div');
+        content.className='profile-content';
+
+        const questionSection=document.createElement('section');
+        questionSection.className='profile-category';
+        const questionTitle=document.createElement('h3');
+        questionTitle.className='profile-category-title';
+        questionTitle.textContent='Silly Questions of The Month';
+        questionSection.append(questionTitle);
+        if(!questions.length){
+          const empty=document.createElement('p');
+          empty.className='q-cycle-answer';
+          empty.textContent='No answers yet';
+          questionSection.append(empty);
+        }else{
+          const cycle=document.createElement('button');
+          cycle.type='button';
+          cycle.className='q-cycle'+(questions.length<2?' is-single':'');
+          cycle.setAttribute('aria-label',questions.length>1?'Show another question':'Silly question');
+          const top=document.createElement('span');
+          top.className='q-cycle-top';
+          const label=document.createElement('small');
+          label.className='q-cycle-label';
+          const next=document.createElement('span');
+          next.className='q-cycle-next';
+          next.setAttribute('aria-hidden','true');
+          next.textContent='↻';
+          top.append(label,next);
+          const answer=document.createElement('p');
+          answer.className='q-cycle-answer';
+          const labelText=document.createTextNode('');
+          const demo=document.createElement('span');
+          demo.className='demo';
+          demo.hidden=true;
+          demo.textContent='demo-filled';
+          label.append(labelText,demo);
+          cycle.append(top,answer);
+          let qIndex=0;
+          const paintQuestion=(nextIndex,immediate=false)=>{
+            qIndex=(nextIndex+questions.length)%questions.length;
+            const item=questions[qIndex];
+            const token=++questionSwap;
+            const apply=()=>{
+              if(token!==questionSwap)return;
+              labelText.textContent=item.demo?`${item.q} `:item.q;
+              answer.textContent=item.a;
+              demo.hidden=!item.demo;
+              cycle.classList.remove('is-swapping');
+            };
+            if(immediate||questions.length<2||matchMedia('(prefers-reduced-motion:reduce)').matches){apply();return;}
+            cycle.classList.add('is-swapping');
+            setTimeout(apply,160);
+          };
+          const armQuestionTimer=()=>{
+            clearInterval(questionTimer);questionTimer=0;
+            if(questions.length<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+            questionTimer=setInterval(()=>paintQuestion(qIndex+1),4500);
+          };
+          cycle.addEventListener('click',event=>{
+            event.stopPropagation();
+            if(questions.length<2)return;
+            paintQuestion(qIndex+1);
+            armQuestionTimer();
+          });
+          paintQuestion(0,true);
+          armQuestionTimer();
+          questionSection.append(cycle);
+        }
+
+        const attendedSection=document.createElement('section');
+        attendedSection.className='profile-category';
+        const attendedTitle=document.createElement('h3');
+        attendedTitle.className='profile-category-title';
+        attendedTitle.textContent='Silly Spaces Attended';
+        const attendedCount=document.createElement('p');
+        attendedCount.className='attended-count';
+        attendedCount.textContent=String(attended);
+        attendedSection.append(attendedTitle,attendedCount);
+
+        const connectionSection=document.createElement('section');
+        connectionSection.className='profile-category';
+        const connectionTitle=document.createElement('h3');
+        connectionTitle.className='profile-category-title';
+        connectionTitle.textContent='Connections';
+        const stringList=document.createElement('div');
+        stringList.className='profile-strings';
+        const topLinks=links.slice(0,3);
+        if(!topLinks.length){
+          const none=document.createElement('p');
+          none.className='q-cycle-answer';
+          none.textContent='No strong strings yet';
+          stringList.append(none);
+        }
+        for(const connection of topLinks){
+          const other=connection.source===user.id?connection.target:connection.source;
+          const button=document.createElement('button');
+          button.type='button';
+          button.className='string-chip';
+          const pair=document.createElement('span');
+          pair.className='string-chip-pair';
+          const names=document.createElement('span');
+          names.textContent=nameFor(other);
+          const score=document.createElement('span');
+          score.className='string-chip-score';
+          score.textContent=`${Math.round(connection.strength*100)}%`;
+          pair.append(names,score);
+          const why=document.createElement('span');
+          why.className='string-chip-why';
+          why.textContent=connection.rationale;
+          button.append(pair,why);
+          button.addEventListener('click',event=>{
+            event.stopPropagation();
+            const open=button.classList.contains('selected');
+            stringList.querySelectorAll('.string-chip').forEach(chip=>chip.classList.remove('selected'));
+            if(!open)button.classList.add('selected');
+            requestAnimationFrame(()=>positionProfilePanel(index));
+          });
+          stringList.append(button);
+        }
+        connectionSection.append(connectionTitle,stringList);
+        content.append(questionSection,connectionSection,attendedSection);
+        reveal.append(content);
+        details.append(summary,reveal);
+        panel.append(details);
         profilePlacement=null;
         panel.classList.add('open','anchored');
-        const details=panel.querySelector('.profile-details'),summary=panel.querySelector('.profile-summary');
         summary.addEventListener('click',()=>{const expanded=details.classList.toggle('expanded');summary.setAttribute('aria-expanded',String(expanded));requestAnimationFrame(()=>positionProfilePanel(index))});
         requestAnimationFrame(()=>{
           details.classList.add('expanded');
           summary.setAttribute('aria-expanded','true');
           requestAnimationFrame(()=>positionProfilePanel(index));
         });
+        markStringTray();
       }
 
       function resize(){
@@ -1190,11 +1443,14 @@
       function runInertia(){cancelAnimationFrame(inertia);const tick=()=>{velocity.x*=.94;velocity.y*=.94;if(Math.abs(velocity.x)+Math.abs(velocity.y)<.00008)return;yaw+=velocity.x;pitch=clamp(pitch+velocity.y,-1.15,1.15);requestDraw();inertia=requestAnimationFrame(tick)};inertia=requestAnimationFrame(tick)}
 
       function findConnection(x,y){
+        const touch=touchLayout();
         let best=null,bestDistance=Infinity,bestTied=false;
         for(const hit of connectionHits){
           const tied=!!pinnedPersonId&&(hit.connection.source===pinnedPersonId||hit.connection.target===pinnedPersonId);
-          for(let step=0;step<=24;step++){
-            const t=step/24,one=1-t;
+          if(touch&&pinnedPersonId&&!tied)continue;
+          const steps=touch?40:24;
+          for(let step=0;step<=steps;step++){
+            const t=step/steps,one=1-t;
             const px=one*one*hit.a.x+2*one*t*hit.midX+t*t*hit.b.x;
             const py=one*one*hit.a.y+2*one*t*hit.midY+t*t*hit.b.y;
             const distance=(px-x)**2+(py-y)**2;
@@ -1202,8 +1458,50 @@
           }
         }
         if(!best)return null;
-        const reach=bestTied?20:8,gain=bestTied?8:4;
+        const reach=touch?(bestTied?36:26):(bestTied?20:8);
+        const gain=touch?(bestTied?10:8):(bestTied?8:4);
         return bestDistance<(reach+best.connection.strength*gain)**2?best:null;
+      }
+
+      function renderStringTray(user){
+        if(!stringTray)return;
+        if(!touchLayout()||!user||panel.classList.contains('open')){stringTray.hidden=true;stringTray.replaceChildren();return;}
+        const nameFor=id=>data.users.find(person=>person.id===id)?.name||id;
+        const links=data.connections.filter(connection=>hasStrongLink(connection)&&(connection.source===user.id||connection.target===user.id)).sort((a,b)=>b.strength-a.strength);
+        stringTray.replaceChildren();
+        if(!links.length){stringTray.hidden=true;return;}
+        const kicker=document.createElement('p');
+        kicker.className='fun-fact-kicker';
+        kicker.textContent=`${user.name}'s strings`;
+        stringTray.append(kicker);
+        for(const connection of links){
+          const other=connection.source===user.id?connection.target:connection.source;
+          const key=`${connection.source}|${connection.target}`;
+          const button=document.createElement('button');
+          button.type='button';
+          button.className='string-chip';
+          button.dataset.key=key;
+          const pair=document.createElement('span');
+          pair.className='string-chip-pair';
+          const names=document.createElement('span');
+          names.textContent=nameFor(other);
+          const score=document.createElement('span');
+          score.className='string-chip-score';
+          score.textContent=`${Math.round(connection.strength*100)}%`;
+          pair.append(names,score);
+          const why=document.createElement('span');
+          why.className='string-chip-why';
+          why.textContent=connection.rationale;
+          button.append(pair,why);
+          stringTray.append(button);
+        }
+        stringTray.hidden=false;
+        markStringTray();
+      }
+
+      function markStringTray(){
+        const key=pinnedConnection?.key||'';
+        document.querySelectorAll('.string-chip').forEach(button=>button.classList.toggle('selected',button.dataset.key===key));
       }
 
       function renderConnectionTooltip(hit,event,locked=false){
@@ -1214,10 +1512,16 @@
         heading.textContent=`${source.name} ↔ ${target.name} · ${Math.round(hit.connection.strength*100)}%`;
         detail.textContent=hit.connection.rationale;
         connectionTooltip.replaceChildren(heading,detail);
-        connectionTooltip.style.left=Math.min(event.clientX+16,innerWidth-296)+'px';
-        connectionTooltip.style.top=Math.min(event.clientY+16,innerHeight-90)+'px';
+        const dock=touchLayout()&&locked;
+        connectionTooltip.classList.toggle('touch-dock',dock);
+        if(dock){connectionTooltip.style.left='';connectionTooltip.style.top='';}
+        else{
+          connectionTooltip.style.left=Math.min(event.clientX+16,innerWidth-296)+'px';
+          connectionTooltip.style.top=Math.min(event.clientY+16,innerHeight-90)+'px';
+        }
         connectionTooltip.classList.add('open');
         connectionTooltip.classList.toggle('locked',locked);
+        markStringTray();
         scene.classList.add('over-string');
       }
 
@@ -1236,19 +1540,40 @@
 
       function toggleConnectionPin(hit,event){
         if(pinnedConnection?.key===hit.key){
-          pinnedConnection=null;hoveredConnection=hit;renderConnectionTooltip(hit,event);requestDraw();return;
+          pinnedConnection=null;hoveredConnection=null;
+          connectionTooltip.classList.remove('open','locked','touch-dock');
+          markStringTray();
+          requestDraw();
+          return;
         }
         pinnedConnection=hit;hoveredConnection=null;
+        const shownInCard=panel.classList.contains('open')&&!!panel.querySelector(`.string-chip[data-key="${hit.key}"]`);
+        if(shownInCard||(touchLayout()&&stringTray&&!stringTray.hidden)){
+          connectionTooltip.classList.remove('open','locked','touch-dock');
+          markStringTray();
+          requestDraw();
+          return;
+        }
         renderConnectionTooltip(hit,event,true);requestDraw();
       }
 
       scene.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('.person'))return;cancelAnimationFrame(inertia);dragging=true;dragDistance=0;last={x:e.clientX,y:e.clientY};velocity={x:0,y:0};scene.classList.add('is-dragging');scene.setPointerCapture(e.pointerId)});
-      scene.addEventListener('pointermove',e=>{if(dragging){const dx=e.clientX-last.x,dy=e.clientY-last.y;dragDistance+=Math.abs(dx)+Math.abs(dy);if(dragDistance>4)hideConnection();velocity={x:dx*.006,y:dy*.006};yaw+=velocity.x;pitch=clamp(pitch+velocity.y,-1.15,1.15);last={x:e.clientX,y:e.clientY};requestDraw();return}if(e.target.closest('.person')){hideConnection();return}const hit=findConnection(e.clientX,e.clientY);hit?showConnection(hit,e):hideConnection()});
+      scene.addEventListener('pointermove',e=>{if(dragging){const dx=e.clientX-last.x,dy=e.clientY-last.y;dragDistance+=Math.abs(dx)+Math.abs(dy);if(dragDistance>4)hideConnection();velocity={x:dx*.006,y:dy*.006};yaw+=velocity.x;pitch=clamp(pitch+velocity.y,-1.15,1.15);last={x:e.clientX,y:e.clientY};requestDraw();return}if(touchLayout()||e.target.closest('.person')){hideConnection();return}const hit=findConnection(e.clientX,e.clientY);hit?showConnection(hit,e):hideConnection()});
       scene.addEventListener('pointerleave',hideConnection);
-      const release=e=>{if(!dragging)return;dragging=false;scene.classList.remove('is-dragging');if(scene.hasPointerCapture(e.pointerId))scene.releasePointerCapture(e.pointerId);if(dragDistance<5){const hit=findConnection(e.clientX,e.clientY);if(hit){toggleConnectionPin(hit,e);return}if(pinnedPersonId||pinnedConnection){clearPersonFocus();pinnedConnection=null;hoveredConnection=null;connectionTooltip.classList.remove('open','locked');scene.classList.remove('over-string');requestDraw()}return}runInertia()};
+      const release=e=>{if(!dragging)return;dragging=false;scene.classList.remove('is-dragging');if(scene.hasPointerCapture(e.pointerId))scene.releasePointerCapture(e.pointerId);if(dragDistance<5){const hit=!touchLayout()&&findConnection(e.clientX,e.clientY);if(hit){toggleConnectionPin(hit,e);return}if(pinnedPersonId||pinnedConnection){clearPersonFocus();pinnedConnection=null;hoveredConnection=null;connectionTooltip.classList.remove('open','locked');scene.classList.remove('over-string');requestDraw()}return}runInertia()};
       scene.addEventListener('pointerup',release);scene.addEventListener('pointercancel',release);
       scene.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.62,1.5);zoomLabel.textContent=Math.round(zoom*100)+'%';requestDraw()},{passive:false});
       document.querySelector('.controls').addEventListener('click',e=>{const action=e.target.closest('button')?.dataset.action;if(!action)return;if(action==='zoom-in')zoom=clamp(zoom*1.16,.62,1.5);if(action==='zoom-out')zoom=clamp(zoom/1.16,.62,1.5);if(action==='theme'){darkMode=!darkMode;applyTheme(true)}if(action==='reset'){zoom=1;yaw=(Math.random()-.5)*TAU;pitch=clamp((Math.random()-.5)*.35,-.45,.45);parkReturn=null;profileOverrides={};scatterUserPoints();clearPersonFocus();pinnedConnection=null;hoveredConnection=null;connectionTooltip.classList.remove('open','locked');scene.classList.remove('over-string');Object.values(profileResetTimers).forEach(clearTimeout);personElements.forEach(person=>{person.classList.add('returning');person.classList.remove('dragging')});setTimeout(()=>personElements.forEach(person=>person.classList.remove('returning')),700)}zoomLabel.textContent=Math.round(zoom*100)+'%';requestDraw()});
+      stringTray?.addEventListener('click',event=>{
+        const item=event.target.closest('.string-chip');
+        if(!item||!data?.connections)return;
+        const connection=data.connections.find(entry=>`${entry.source}|${entry.target}`===item.dataset.key);
+        if(!connection||!hasStrongLink(connection))return;
+        const key=item.dataset.key;
+        const hit=connectionHits.find(entry=>entry.key===key)||{connection,key};
+        toggleConnectionPin(hit,{clientX:innerWidth/2,clientY:innerHeight-180});
+        requestDraw();
+      });
       funFact?.addEventListener('click',event=>{
         if(event.target.closest('.fun-fact-min')){setFunFactMinimized(!funFact.classList.contains('is-min'));return;}
         if(funFact.classList.contains('is-min')){setFunFactMinimized(false);return;}
